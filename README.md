@@ -180,8 +180,10 @@ import { PhoneUI } from '@scqilin/phone-ui-vue'
 - 适合完全自定义或创建新机型的场景
 
 ### 灵动岛类型
-- **`notchType: '0'`** - 无灵动岛（默认）
+- **`notchType: '-'`** - 无
+- **`notchType: '0'`** - 小圆点（默认）
 - **`notchType: '1'`** - 椭圆形灵动岛（iPhone 16 系列）
+- **`notchType: '2'`** - 小下巴
 - 未来将支持更多类型
 
 ### 按钮配置
