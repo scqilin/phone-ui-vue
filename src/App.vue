@@ -105,7 +105,7 @@ const coustomPhone = [
     frameWidth: 10,
     notchType: '2',
     borderRadius: 30,
-    frameColor: '#ffff00',
+    frameColor: '#194c9f',
     screenColor: '#ffffff',
     buttonConfig: {
       left: [
@@ -128,6 +128,7 @@ const coustomPhone = [
   text-align: center;
   color: #2c3e50;
   min-height: 100vh;
+  padding-bottom: 20px;
 }
 
 .warning {

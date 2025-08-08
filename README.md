@@ -14,6 +14,9 @@
 - 💡 TypeScript 支持，提供完整类型定义
 - 🎯 零依赖，仅依赖 Vue 3
 
+![预设机型演示](https://raw.githubusercontent.com/scqilin/phone-ui-vue/main/public/preview.png)
+![自定义机型演示](https://raw.githubusercontent.com/scqilin/phone-ui-vue/main/public/custom-preview.png)
+
 ## 📦 安装
 
 ```bash
