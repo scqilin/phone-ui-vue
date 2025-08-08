@@ -1,0 +1,53 @@
+{
+  "name": "@scqilin/phone-ui-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 手机外观组件库，支持多机型和插槽内容",
+  "type": "module",
+  "main": "./dist/phone-ui-vue.umd.cjs",
+  "module": "./dist/phone-ui-vue.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/phone-ui-vue.js",
+      "require": "./dist/phone-ui-vue.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "vue",
+    "vue3",
+    "phone",
+    "ui",
+    "component",
+    "typescript",
+    "mobile",
+    "mockup",
+    "手机外观"
+  ],
+  "author": "scqilin <your@email.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scqilin/phone-ui-vue.git"
+  },
+  "homepage": "https://scqilin.github.io/phone-ui-vue/",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "build:lib": "vue-tsc -b && vite build --mode lib",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "@vitejs/plugin-vue": "^4.6.2",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^4.5.14",
+    "vue-tsc": "^3.0.5"
+  }
+}
