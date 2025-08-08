@@ -11,7 +11,7 @@
       <div class="phone-grid">
         <div class="phone-item" v-for="phoneType in phoneTypes" :key="phoneType">
           <PhoneUI :phoneType="phoneType">
-            <div class="demo-app" :class="`demo-app-${phoneType}`">
+            <div class="demo-app" :style="getBackgroundStyle(phoneType)">
             </div>
           </PhoneUI>
           <div class="phone-label">{{ phoneType }}</div>
@@ -27,7 +27,7 @@
             :height="phone.height" :frameWidth="phone.frameWidth" :notchType="phone.notchType"
             :borderRadius="phone.borderRadius" :frameColor="phone.frameColor" :screenColor="phone.screenColor"
             :buttonConfig="phone.buttonConfig">
-            <div class="custom-app">
+            <div class="custom-app" :style="customAppStyle">
             </div>
           </PhoneUI>
         </div>
@@ -37,10 +37,44 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import PhoneUI from './components/PhoneUI.vue'
 
+// 导入图片资源
+import iphone16_1 from './assets/iphone16-1.jpg'
+import iphone16_2 from './assets/iphone16-2.jpg'
+import iphone16_3 from './assets/iphone16-3.jpg'
+import iphone16_4 from './assets/iphone16-4.jpg'
+import customImg from './assets/custom.jpg'
+
 const phoneTypes = ref(['iphone16', 'iphone16plus', 'iphone16pro', 'iphone16promax'] as const)
+
+// 图片映射
+const phoneImages = {
+  'iphone16': iphone16_1,
+  'iphone16plus': iphone16_2,
+  'iphone16pro': iphone16_3,
+  'iphone16promax': iphone16_4
+}
+
+// 获取背景样式的函数
+const getBackgroundStyle = (phoneType: string) => {
+  return {
+    backgroundImage: `url(${phoneImages[phoneType as keyof typeof phoneImages]})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    height: '100%'
+  }
+}
+
+const customAppStyle = computed(() => ({
+  backgroundImage: `url(${customImg})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  height: '100%'
+}))
 const coustomPhone = [
   {
     phoneType: 'custom',
@@ -177,34 +211,10 @@ const coustomPhone = [
 /* 演示应用样式 */
 .demo-app {
   height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* 不同机型的背景图片 */
-.demo-app-iphone16 {
-  background-image: url('/iphone16-1.jpg');
-}
-
-.demo-app-iphone16plus {
-  background-image: url('/iphone16-2.jpg');
-}
-
-.demo-app-iphone16pro {
-  background-image: url('/iphone16-3.jpg');
-}
-
-.demo-app-iphone16promax {
-  background-image: url('/iphone16-4.jpg');
 }
 
 /* 自定义应用样式 */
 .custom-app {
   height: 100%;
-  background-image: url('/custom.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 </style>

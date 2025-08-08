@@ -14,14 +14,14 @@
       </div>
 
       <!-- 左侧按钮 -->
-      <div v-if="finalConfig.buttonConfig.left.length > 0" class="phone-buttons phone-buttons-left">
-        <div v-for="(button, index) in finalConfig.buttonConfig.left" :key="`left-${index}`" class="phone-button"
+      <div v-if="finalConfig.buttonConfig.left.length > 0" :style="{ ...buttonContainerStyle, left: '0' }">
+        <div v-for="(button, index) in finalConfig.buttonConfig.left" :key="`left-${index}`"
           :style="getButtonStyle(button, 'left')" />
       </div>
 
       <!-- 右侧按钮 -->
-      <div v-if="finalConfig.buttonConfig.right.length > 0" class="phone-buttons phone-buttons-right">
-        <div v-for="(button, index) in finalConfig.buttonConfig.right" :key="`right-${index}`" class="phone-button"
+      <div v-if="finalConfig.buttonConfig.right.length > 0" :style="{ ...buttonContainerStyle, right: '0' }">
+        <div v-for="(button, index) in finalConfig.buttonConfig.right" :key="`right-${index}`"
           :style="getButtonStyle(button, 'right')" />
       </div>
     </div>
@@ -83,7 +83,8 @@ const actualSize = computed(() => {
 // 容器样式
 const containerStyle = computed((): CSSProperties => ({
   display: 'inline-block',
-  position: 'relative'
+  position: 'relative',
+  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
 }))
 
 // 外框样式
@@ -97,7 +98,8 @@ const frameStyle = computed((): CSSProperties => ({
   alignItems: 'center',
   justifyContent: 'center',
   boxShadow: '0 8px 40px rgba(0, 0, 0, 0.3)',
-  border: '2px solid rgba(255, 255, 255, 0.1)'
+  border: '2px solid rgba(255, 255, 255, 0.1)',
+  boxSizing: 'border-box'
 }))
 
 // 屏幕样式
@@ -110,16 +112,22 @@ const screenStyle = computed((): CSSProperties => {
     backgroundColor: props.screenColor,
     borderRadius: `${screenRadius}px`,
     position: 'relative',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    boxSizing: 'border-box'
   }
 })
 
 // 刘海/动态岛样式
 const notchStyle = computed((): CSSProperties => {
   const config = finalConfig.value
+  const baseStyle = {
+    boxSizing: 'border-box' as const
+  }
+  
   if (config.notchType === '0') {
     // 小圆点
     return {
+      ...baseStyle,
       position: 'absolute',
       top: '12px',
       left: '50%',
@@ -134,6 +142,7 @@ const notchStyle = computed((): CSSProperties => {
   } else if (config.notchType === '1') {
     // 动态岛设计 - 小椭圆胶囊状
     return {
+      ...baseStyle,
       position: 'absolute',
       top: '12px',
       left: '50%',
@@ -150,6 +159,7 @@ const notchStyle = computed((): CSSProperties => {
     const notchWidth = Math.min(120, actualSize.value.screenWidth * 0.3)
     const notchHeight = 20
     return {
+      ...baseStyle,
       position: 'absolute',
       top: '0',
       left: '50%',
@@ -162,7 +172,7 @@ const notchStyle = computed((): CSSProperties => {
     }
   } else {
     // 没有刘海或动态岛
-    return {}
+    return baseStyle
   }
 })
 
@@ -172,7 +182,8 @@ const contentStyle = computed((): CSSProperties => ({
   height: '100%',
   position: 'relative',
   zIndex: 1,
-  overflow: 'auto'
+  overflow: 'auto',
+  boxSizing: 'border-box'
 }))
 
 // 按钮样式
@@ -188,47 +199,15 @@ const getButtonStyle = (button: { top: number; height: number }, side: 'left' | 
     height: `${button.height}px`,
     backgroundColor: props.frameColor,
     borderRadius: side === 'left' ? '2px 0 0 2px' : '0 2px 2px 0',
-    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'
+    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
+    boxSizing: 'border-box'
   }
 }
+
+// 按钮容器样式
+const buttonContainerStyle = computed((): CSSProperties => ({
+  position: 'absolute',
+  top: '0',
+  height: '100%'
+}))
 </script>
-
-<style scoped>
-.phone-ui-container {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-.phone-frame {
-  box-sizing: border-box;
-}
-
-.phone-screen {
-  box-sizing: border-box;
-}
-
-.phone-content {
-  box-sizing: border-box;
-}
-
-.phone-buttons {
-  position: absolute;
-  top: 0;
-  height: 100%;
-}
-
-.phone-buttons-left {
-  left: 0;
-}
-
-.phone-buttons-right {
-  right: 0;
-}
-
-.phone-button {
-  box-sizing: border-box;
-}
-
-.phone-notch {
-  box-sizing: border-box;
-}
-</style>
